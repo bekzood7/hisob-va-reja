@@ -1,0 +1,25 @@
+{
+ "name": "Hisob va reja",
+ "short_name": "Hisob va reja",
+ "lang": "uz",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#14429b",
+ "theme_color": "#14429b",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
