@@ -44,9 +44,19 @@ header :focus-visible{outline-color:#fff}
 #cal .now b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
 .bh{display:flex;justify-content:space-between;align-items:center}.bh .sub{margin:0}.bh button{font-weight:600;font-size:15px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
 header .big{margin-top:0}#bal.neg{color:#ffb3c5}
-#chek{margin:12px 0 0;border-top:1px dashed #ffffff66;padding-top:8px}#chek div{display:flex;justify-content:space-between;gap:12px;padding:2px 0}#chek dt{color:#d5e2ff}#chek dd{margin:0;font-weight:600}
-#yil{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}#yil td,#yil th{padding:10px 0 10px 8px;text-align:end;border-bottom:1px solid var(--line);font-weight:400}#yil :first-child{text-align:start;padding-left:0}#yil th{color:var(--mut)}#yil td:last-child{font-weight:600}#yil .on td{color:var(--teal);font-weight:600}#yil .neg{color:var(--red)!important}
+#chek{margin:12px 0 0;border-top:1px dashed #ffffff66;padding-top:8px}
+#yil{width:100%;border-collapse:collapse;font-size:clamp(13px,3.6vw,15px);margin-top:8px}#yil td,#yil th{padding:10px 0 10px 8px;text-align:end;border-bottom:1px solid var(--line);font-weight:400}#yil :first-child{text-align:start;padding-left:0}#yil th{color:var(--mut)}#yil td:last-child{font-weight:600}#yil .on td{color:var(--teal);font-weight:600}#yil .neg{color:var(--red)!important}
 @media(display-mode:standalone){header{padding-top:calc(max(10px,env(safe-area-inset-top)) + 26px)}}
+button,label,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html:has(dialog[open]){overflow:hidden}
+input[type=date]{-webkit-appearance:none;appearance:none;text-align:start}input::-webkit-date-and-time-value{text-align:start}
+.t.tx{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.x{flex:none;width:44px;height:44px;margin-inline-end:-10px;display:grid;place-items:center;color:var(--mut)}.x svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.qa button{border-radius:12px;font-weight:600;min-height:48px;background:#fff;color:#14429b}.qa button+button{background:#7fe3da;color:#06213f}
+#chek button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:36px;padding:0;text-align:start}#chek button::after{content:"›";color:#d5e2ff;font-size:20px;line-height:1;margin-inline-start:-4px}#chek button span:first-child{color:#d5e2ff;flex:1}#chek button b{font-weight:600}
+.fl{display:flex;gap:8px;margin-top:10px}.fl button{border:1px solid var(--line);border-radius:22px;padding:0 16px}.fl [aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}
+.ft{position:sticky;bottom:0;background:var(--bg);display:flex;gap:10px;margin:0 -16px;padding:12px 16px max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}.ft .p{flex:2;min-height:52px}.ft #ddel{flex:1;border:1px solid var(--red);border-radius:12px;color:var(--red);font-weight:600}
+dialog .dh{position:sticky;top:0;background:var(--bg);z-index:1;margin:0 -16px;padding:10px 16px}
 .sw{display:flex!important;align-items:center;gap:12px;min-height:52px;padding:6px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer}.sw input{width:24px;height:24px;flex:none;accent-color:var(--teal);margin:0}.sw small{display:block}
 .goal .sw{border:0;padding:0;margin-top:4px}
 #note{background:var(--red);color:var(--x9);padding:10px 0;font-size:15px}
@@ -55,9 +65,10 @@ header .big{margin-top:0}#bal.neg{color:#ffb3c5}
  <div class="mon"><button data-a="mon" data-v="-1" aria-label="Oldingi oy">‹</button><h1 id="mname"></h1><button data-a="mon" data-v="1" aria-label="Keyingi oy">›</button></div>
  <div class="bh"><p class="sub" id="blab"></p><button data-a="open" data-f="bal">Tuzatish</button></div>
  <p class="big num" id="bal">0 so‘m</p>
- <dl id="chek"><div><dt id="prevl"></dt><dd class="num" id="prev"></dd></div><div><dt>Kirim</dt><dd class="num" id="earn"></dd></div><div><dt>Chiqim</dt><dd class="num" id="spent"></dd></div><div id="qrow"><dt>Qarz harakati</dt><dd class="num" id="qmove"></dd></div></dl>
+ <div id="chek"><button data-a="mon" data-v="-1"><span id="prevl"></span><b class="num" id="prev"></b></button><button data-a="flt" data-v="in"><span>Kirim</span><b class="num" id="earn"></b></button><button data-a="flt" data-v="out"><span>Chiqim</span><b class="num" id="spent"></b></button><button id="qrow" data-a="tab" data-v="qarz"><span>Qarz harakati</span><b class="num" id="qmove"></b></button></div>
  <p class="sub" id="left" hidden></p>
  <div class="meter" id="meter" hidden><i></i></div>
+ <div class="qa" id="qa"><button data-a="new" data-v="out">− Chiqim yozish</button><button data-a="new" data-v="in">+ Kirim yozish</button></div>
  <div id="cal"></div>
 </div></header>
 <div id="note" role="status" hidden><p class="in"></p></div>
@@ -97,7 +108,7 @@ section+section{margin-top:36px}.cols section+section{margin-top:0}
 </div>
 <div id="v-pul" hidden>
  <div class="hd"><h2>Oydagi barcha yozuvlar</h2><button class="p" data-a="open" data-f="tx">+ Yozish</button></div>
- <input id="q" type="search" placeholder="Izoh yoki turkum bo‘yicha qidirish" aria-label="Qidirish" style="margin-top:8px"><div id="mtx"></div>
+ <input id="q" type="search" placeholder="Izoh yoki turkum bo‘yicha qidirish" aria-label="Qidirish" style="margin-top:8px"><div class="fl" id="fl"><button data-a="flt" data-v="">Hammasi</button><button data-a="flt" data-v="in">Kirim</button><button data-a="flt" data-v="out">Chiqim</button></div><div id="mtx"></div>
 </div>
 <div id="v-qarz" hidden>
  <div class="kp" id="dsum" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0"></div>
@@ -105,7 +116,7 @@ section+section{margin-top:36px}.cols section+section{margin-top:0}
  <section><div class="hd"><h2>Oylik majburiyatlar</h2><button class="g" data-a="open" data-f="duty">+ Qo‘shish</button></div><div id="duties"></div></section></div>
 </div>
 <div id="v-reja" hidden><div class="cols">
- <section><h2>Oylik rejalar</h2><form class="add" data-form="plan"><input id="nplan" placeholder="Shu oyga reja yozing" aria-label="Yangi oylik reja" maxlength="200"><button class="p" aria-label="Oylik rejani qo‘shish">+</button></form><div id="plans"></div>
+ <section><h2>Oylik rejalar</h2><form class="add" data-form="plan"><input id="nplan" placeholder="Shu oyga reja yozing" aria-label="Yangi oylik reja" maxlength="200"><button class="p" aria-label="Oylik rejani qo‘shish">+</button></form><div id="plate"></div><div id="plans"></div>
   <div class="hd" style="margin-top:28px"><h2>Takrorlanuvchi ishlar</h2><button class="g" data-a="open" data-f="rout">+ Qo‘shish</button></div><div id="routs"></div></section>
  <section><div class="hd"><h2>Maqsadlar</h2><button class="p" data-a="open" data-f="goal">+ Maqsad</button></div><div id="goals"></div></section>
 </div></div>
@@ -113,7 +124,7 @@ section+section{margin-top:36px}.cols section+section{margin-top:0}
 .goal .row{min-height:44px}.soon{padding:4px 14px;border-radius:14px;background:var(--soft);margin:8px 0}.soon .row:last-child{border:0}.bad{color:var(--red)!important;font-weight:600}.pd{text-decoration:none;color:var(--teal);font-weight:600}
 details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
 .kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;margin:10px 0 30px}@media(min-width:760px){.kp{grid-template-columns:repeat(4,1fr)}}
-.kp b{display:block;font-size:clamp(18px,5vw,24px);line-height:1.2}
+.kp b{display:block;white-space:normal;font-size:clamp(16px,4.6vw,24px);line-height:1.2}
 .cat{display:block;width:100%;text-align:start;padding:8px 0}.cat span{display:flex;justify-content:space-between;gap:12px}
 #six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;height:210px;margin-top:12px}
 #six button{display:flex;flex-direction:column;justify-content:end;align-items:center;font-size:13px;padding:0}
@@ -126,8 +137,9 @@ details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;f
  <div class="cols"><section><div class="hd"><h2>Turkumlar</h2><button class="g" data-a="open" data-f="budget">Limitlar</button></div><div id="cats"></div></section>
  <section><h2>Olti oylik chiqim</h2><div id="six"></div><h2 style="margin-top:30px">Eng katta chiqimlar</h2><div id="top"></div></section></div>
  <div class="acts"><button class="o" data-a="copy">Hisobotni nusxalash</button><button class="o" data-a="csv" id="bcsv">Excel uchun CSV</button></div>
- <section id="zax" style="margin-top:36px"><h2>Zaxira va boshqa qurilmalar</h2><p style="margin:8px 0;max-width:62ch">Ma’lumotlar faqat shu qurilmada turadi. Zaxira faylini Telegram’dagi “Saqlangan xabarlar”ga yuboring, boshqa qurilmada uni “Tiklash” orqali tanlang. Yozuvlar birlashtiriladi, eskilari o‘chmaydi.</p><p class="mut" id="blast"></p><p class="mut">Ilova versiyasi: 4</p>
+ <section id="zax" style="margin-top:36px"><h2>Zaxira va boshqa qurilmalar</h2><p style="margin:8px 0;max-width:62ch">Ma’lumotlar faqat shu qurilmada turadi. Zaxira faylini Telegram’dagi “Saqlangan xabarlar”ga yuboring, boshqa qurilmada uni “Tiklash” orqali tanlang. Yozuvlar birlashtiriladi, eskilari o‘chmaydi.</p><p class="mut" id="blast"></p>
  <div class="acts" style="margin-top:12px"><button class="p" data-a="backup">Zaxira nusxa</button><button class="o" data-a="pick">Tiklash</button><input type="file" id="imp" hidden aria-label="Zaxira fayli"></div></section>
+ <div class="hd" style="margin-top:28px;flex-wrap:wrap"><p class="mut">Ilova versiyasi: 5</p><button class="o" data-a="upd">Yangilanishni tekshirish</button></div>
 </div>
 </main>
 
@@ -140,7 +152,7 @@ nav [aria-current]{color:var(--x10);font-weight:600}
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(520px,100%);max-width:100%;max-height:92%;margin:auto auto 0;border-radius:20px 20px 0 0;overflow:auto}
 @media(min-width:600px){dialog{margin:auto;border-radius:20px}}
 dialog::backdrop{background:#0a1020a8}
-dialog form{padding:18px 16px 22px;display:grid;gap:14px}
+dialog form{padding:0 16px;display:grid;gap:14px}
 label.l,fieldset{display:grid;gap:5px;font-size:15px;border:0;padding:0;margin:0}legend{padding:0;margin-bottom:6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative}
 .chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.chips span{display:flex;align-items:center;min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:22px}
@@ -157,7 +169,7 @@ label.l,fieldset{display:grid;gap:5px;font-size:15px;border:0;padding:0;margin:0
 <button data-a="tab" data-v="reja"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h13l-3 4 3 4H5"/></svg>Rejalar</button>
 <button data-a="tab" data-v="hisob"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20V10"/></svg>Hisobot</button>
 </div></nav>
-<dialog id="dlg" aria-labelledby="dh"><form id="df" novalidate><div class="hd"><h2 id="dh"></h2><button type="button" class="g" data-a="close">Yopish</button></div><div id="dfs" style="display:grid;gap:16px"></div><p class="err" id="derr" role="alert" hidden></p><button class="p" id="dsave" style="min-height:52px">Saqlash</button><button type="button" id="ddel" data-a="del" style="color:var(--red);font-weight:600">O‘chirish</button></form></dialog>
+<dialog id="dlg" aria-labelledby="dh"><form id="df" novalidate><div class="hd dh"><h2 id="dh"></h2><button type="button" class="g" data-a="close">Yopish</button></div><div id="dfs" style="display:grid;gap:16px"></div><p class="err" id="derr" role="alert" hidden></p><div class="ft"><button type="button" id="ddel" data-a="del">O‘chirish</button><button class="p" id="dsave">Saqlash</button></div></form></dialog>
 <div id="toast" role="status" hidden><span></span><button data-a="undo">Qaytarish</button></div>
 
 <script>
@@ -170,11 +182,11 @@ const D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c||1)};
 const shift=(m,n)=>{const d=D(m);d.setMonth(d.getMonth()+n);return iso(d).slice(0,7)},plus=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
 const dim=m=>{const d=D(m);return new Date(d.getFullYear(),d.getMonth()+1,0).getDate()};
 const grp=n=>{const[a,b]=String(Math.abs(Math.round(n*100)/100)).split('.');return(n<0?'−':'')+a.replace(/\B(?=(\d{3})+$)/g,'\u00a0')+(b?','+b:'')},som=n=>grp(Math.round(n))+' so‘m';
-const sh=n=>n>=1e6?String(+(n/1e6).toFixed(n<1e7?1:0)).replace('.',',')+'m':n>=1e3?Math.round(n/1e3)+'k':String(Math.round(n));
+const sh=n=>n>=999500?String(+(n/1e6).toFixed(n<1e7?1:0)).replace('.',',')+'m':n>=1e3?Math.round(n/1e3)+'k':String(Math.round(n));
 const mname=m=>MN[+m.slice(5)-1]+' '+m.slice(0,4),dname=s=>+s.slice(8)+'-'+MN[+s.slice(5,7)-1].toLowerCase();
 const sum=a=>a.reduce((s,x)=>s+(+x.amt||0),0),pct=(a,b)=>b?Math.min(100,Math.max(0,a/b*100)):0;
 
-let api=null,uid='me',tab='kun',day=today(),mon=day.slice(0,7),last=day,undo=null,dlg=null,tt,pend=null,dirty=false;
+let api=null,uid='me',tab='kun',kf='',day=today(),mon=day.slice(0,7),last=day,undo=null,dlg=null,tt,pend=null,dirty=false;
 const C={},seen={};              // yo'l -> yozuvlar
 const P={tx:m=>`data/users/${uid}/${m}/tx`,task:m=>`data/users/${uid}/${m}/tasks`,l:n=>`data/users/${uid}/lists/${n}`};
 const get=p=>C[p]||[];
@@ -184,7 +196,7 @@ const cfg=()=>get(P.l('settings')).find(x=>x.id==='budget')||{};
 // Hamma yozuv shu qurilmada, localStorage'da: S[yo'l][id] = yozuv; u - o'zgargan vaqti, x - o'chirilgan
 const KEY='hisob-reja-v1';let S={};
 const PRE='data/users/me/',okP=/^(\d{4}-(0[1-9]|1[0-2])\/(tx|tasks)|lists\/(goals|routines|settings|debts|duties))$/,okI=/^[a-z0-9]{1,40}$/i,okD=/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
-const load=()=>{const t=localStorage.getItem(KEY);S=t?JSON.parse(t):{}};
+const load=()=>{const t=localStorage.getItem(KEY);S=t?JSON.parse(t):{};mig()};
 const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
 const live=p=>Object.entries(S[p]||{}).filter(e=>!e[1].x).map(([id,v])=>({...v,id}));
 const refresh=()=>{for(const p in seen)C[p]=live(p.slice(PRE.length));later()};
@@ -203,7 +215,7 @@ function merge(d){if(d?.app!=='hisob-reja'||!d.data||typeof d.data!=='object')th
  for(const p of Object.keys(d.data)){if(!okP.test(p))continue;for(const i of Object.keys(d.data[p])){const v=d.data[p][i];if(!okI.test(i)||!good(p,v))continue;const o=M[p]?.[i];
   const K=['done','pays'].find(k=>v[k]&&typeof v[k]==='object');if(o&&!o.x&&!v.x&&K){const w=v.u>o.u,m=w?{...o[K],...v[K]}:{...v[K],...o[K]};if(w||Object.keys(m).length!==Object.keys(o[K]||{}).length)n++;M[p][i]={...(w?v:o),[K]:m};continue}
   if(!o||v.u>o.u){(M[p]??={})[i]=v;n++}}}
- const old=S;S=M;try{save()}catch(e){S=old;throw e}refresh();return n}
+ const old=S;S=M;try{mig();save()}catch(e){S=old;throw e}refresh();return n}
 const stamp=()=>{try{localStorage.setItem(KEY+'-z',Date.now())}catch(e){}};
 async function give(name,type,text){const f=new File([text],name,{type});
  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}
@@ -219,20 +231,24 @@ function toast(t,u){undo=u||null;$('toast').hidden=false;$('toast').firstElement
 
 const routOn=d=>get(P.l('routines')).filter(r=>r.from<=d&&(!r.to||r.to>=d)&&(r.kind!=='work'||![0,6].includes(D(d).getDay()))&&(r.kind!=='week'||D(d).getDay()===D(r.from).getDay()));
 const KIND={day:'Har kuni',work:'Ish kunlari',week:'Haftada bir'};
-const txRow=(x,d)=>`<div class="row"><button class="t" data-a="open" data-f="tx" data-id="${esc(x.id)}" data-m="${esc(x.date.slice(0,7))}">${esc(x.cat)}<small>${esc([d?dname(x.date):'',x.note].filter(Boolean).join(' · '))}</small></button><span class="num ${x.kind==='in'?'inc':''}">${x.kind==='in'?'+':''}${som(+x.amt||0)}</span></div>`;
-const ck=(x,k,on,sub)=>`<div class="row ${on?'done':''}"><button class="ck" data-a="ck" data-k="${k}" data-id="${esc(x.id)}" data-m="${esc(x.m||'')}" aria-pressed="${!!on}" aria-label="${esc(x.title)}: bajarildi"></button><button class="t" data-a="open" data-f="${k==='rout'?'rout':'task'}" data-id="${esc(x.id)}" data-m="${esc(x.m||'')}">${esc(x.title)}${sub?`<small>${esc(sub)}</small>`:''}</button></div>`;
+const del=(k,id,m,t)=>`<button class="x" data-a="rmv" data-k="${k}" data-id="${esc(id)}" data-m="${esc(m||'')}" aria-label="${esc(t)}: o‘chirish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg></button>`;
+const txRow=(x,d)=>`<div class="row"><button class="t tx" data-a="open" data-f="tx" data-id="${esc(x.id)}" data-m="${esc(x.date.slice(0,7))}"><span>${esc(x.cat)}<small>${esc([d?dname(x.date):'',x.note].filter(Boolean).join(' · '))}</small></span><span class="num ${x.kind==='in'?'inc':''}">${x.kind==='in'?'+':'−'}${som(+x.amt||0)}</span></button>${del('tx',x.id,x.date.slice(0,7),x.cat)}</div>`;
+const ck=(x,k,on,sub)=>`<div class="row ${on?'done':''}"><button class="ck" data-a="ck" data-k="${k}" data-id="${esc(x.id)}" data-m="${esc(x.m||'')}" aria-pressed="${!!on}" aria-label="${esc(x.title)}: bajarildi"></button><button class="t" data-a="open" data-f="${k==='rout'?'rout':'task'}" data-id="${esc(x.id)}" data-m="${esc(x.m||'')}">${esc(x.title)}${sub?`<small>${esc(sub)}</small>`:''}</button>${k==='task'?del('task',x.id,x.m,x.title):''}</div>`;
 // Qarz va majburiyatlar
 const cy=(n,c)=>c==='usd'?'$'+grp(n):som(n),pays=d=>Object.entries(d.pays||{}).filter(e=>!e[1].x).map(([id,v])=>({...v,id})).sort((a,b)=>a.date.localeCompare(b.date)||byAt(a,b)),rest=d=>d.amt-sum(pays(d));
 const allTx=()=>Object.keys(S).filter(p=>p.endsWith('/tx')).flatMap(live);
 const dueDay=(g,m)=>m+'-'+p2(Math.min(g.dom,dim(m))),dutyOn=(g,m)=>g.from<=m&&(!g.to||g.to>=dueDay(g,m));
 const paid=(g,m,T)=>sum(T.filter(x=>x.duty===g.id&&(x.dm||x.date.slice(0,7))===m&&x.kind!=='in'));
-// Balans m oyining oxirigacha: tayanch summa + undan keyingi harakatlar (tayanchdan oldingi oylar uchun teskari hisob).
-// Oydan oyga va yildan yilga uzluksiz o'tadi. Qarz ham pul harakati, lekin kirim yoki chiqim emas.
+// Balans = boshlang'ich summa + m oyining oxirigacha bo'lgan hamma harakatlar.
+// Shuning uchun istalgan yozuvni qo'shish, tahrirlash yoki o'chirish balansni aynan o'sha summaga o'zgartiradi.
 function flows(T){const F=T.map(x=>({date:x.date,at:x.at||0,n:x.kind==='in'?x.amt:-x.amt}));
- for(const d of get(P.l('debts'))){if(d.cur==='usd')continue;const g=d.dir==='in'?-1:1;if(d.bal)F.push({date:d.date,at:+d.bal||0,n:g*d.amt,q:1});for(const p of pays(d))if(p.bal)F.push({date:p.date,at:+p.bal||0,n:-g*p.amt,q:1})}return F}
-function base(T){const b=get(P.l('settings')).find(x=>x.id==='balance');if(b&&okD.test(b.date))return{amt:+b.amt||0,date:b.date,at:+b.at||0};
- return{amt:0,date:T.reduce((a,x)=>x.date<a?x.date:a,today()),at:-1}}
-function balAt(m,T,F=flows(T),b=base(T)){let n=b.amt;const end=m+'-31';for(const f of F){const after=f.q?f.at>b.at:f.date>b.date||f.date===b.date&&f.at>b.at,inn=f.date<=end;if(after&&inn)n+=f.n;else if(!after&&!inn)n-=f.n}return n}
+ for(const d of live('lists/debts')){if(d.cur==='usd')continue;const g=d.dir==='in'?-1:1;if(d.bal)F.push({date:d.date,at:+d.bal||0,n:g*d.amt,q:1});for(const p of pays(d))if(p.bal)F.push({date:p.date,at:+p.bal||0,n:-g*p.amt,q:1})}return F}
+const base=()=>+live('lists/settings').find(x=>x.id==='start')?.amt||0;
+const balAt=(m,T,F=flows(T),b=base())=>F.reduce((n,f)=>f.date<=m+'-31'?n+f.n:n,b);
+// 3 va 4-versiyadagi "balance" yozuvini boshlang'ich summaga aylantirish: ko'rinadigan balans o'zgarmaydi
+function mig(){const L=S['lists/settings'],b=L?.balance;if(!b||b.x)return;
+ if(!L.start||L.start.x){const n=flows(allTx()).reduce((a,f)=>(f.q?f.at>b.at:f.date>b.date||f.date===b.date&&f.at>b.at)?a:a-f.n,+b.amt||0);L.start={amt:n,u:b.u||1}}
+ L.balance={x:1,u:Date.now()};save()}
 const daysTo=d=>Math.round((D(d)-D(today()))/864e5),when=d=>{const n=daysTo(d);return n<0?`muddati ${-n} kun o‘tgan`:n===0?'bugun':n===1?'ertaga':n<31?`${n} kun qoldi`:`${dname(d)} ${d.slice(0,4)} gacha`};
 const byAt=(a,b)=>(a.at||0)-(b.at||0);
 
@@ -242,7 +258,7 @@ function render(){
  const O=out(mon),so=sum(O),si=sum(inc(mon)),B=+cfg().total||0,ready=!!C[P.tx(mon)]||!api?.id;
  for(const v of['kun','pul','qarz','reja','hisob'])$('v-'+v).hidden=v!==tab;
  document.querySelectorAll('nav button').forEach(b=>b.dataset.v===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
- const AT=allTx(),fl=flows(AT),bs=base(AT),pm=shift(mon,-1),bl=balAt(mon,AT,fl,bs),pv=balAt(pm,AT,fl,bs),qm=fl.filter(f=>f.q&&f.date.startsWith(mon)).reduce((a,f)=>a+f.n,0);
+ const AT=allTx(),fl=flows(AT),bs=base(),pm=shift(mon,-1),bl=balAt(mon,AT,fl,bs),pv=balAt(pm,AT,fl,bs),qm=fl.filter(f=>f.q&&f.date.startsWith(mon)).reduce((a,f)=>a+f.n,0);
  const sg=n=>(n>0?'+':'')+som(n);
  $('mname').textContent=mname(mon);$('blab').textContent=MN[+mon.slice(5)-1]+' balansi';
  $('bal').textContent=som(bl);$('bal').className='big num'+(bl<0?' neg':'');
@@ -259,13 +275,15 @@ function render(){
  $('dtitle').textContent=(day===T?'Bugun, ':WD[D(day).getDay()]+', ')+dname(day);$('btoday').hidden=day===T;
  const dm=day.slice(0,7),ts=get(P.task(dm)).filter(x=>x.date===day).sort(byAt).map(x=>({...x,m:dm})),rs=routOn(day);
  $('tasks').innerHTML=rs.map(r=>ck(r,'rout',r.done?.[day],KIND[r.kind])).join('')+ts.map(x=>ck(x,'task',x.done)).join('')||'<p class="empty">Bu kunga reja yo‘q.</p>';
- const lt=lateList();$('late').innerHTML=day===T&&lt.length?`<button class="g" data-a="carry">Kechadan qolgan ${lt.length} ta rejani bugunga o‘tkazish</button>`:'';
+ const lt=lateList();$('late').innerHTML=day===T&&lt.length?`<button class="g" data-a="carry">Bajarilmay qolgan ${lt.length} ta rejani bugunga o‘tkazish</button>`:'';
  const dt=TX(dm).filter(x=>x.date===day).sort(byAt),ds=sum(dt.filter(x=>x.kind!=='in'));
  $('dtx').innerHTML=dt.length?dt.map(x=>txRow(x)).join('')+`<p class="day"><span>Kunlik chiqim</span><span class="num">${som(ds)}</span></p>`:'<p class="empty">Bu kunda yozuv yo‘q. Birinchi xarajatni yozing.</p>';
  // pul
- const q=$('q').value.trim().toLowerCase(),L=TX(mon).filter(x=>!q||(x.cat+' '+(x.note||'')).toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date)||byAt(b,a));
- let pd='';$('mtx').innerHTML=(q&&L.length?`<p class="mut" style="margin-top:10px">${L.length} ta yozuv, chiqim ${som(sum(L.filter(x=>x.kind!=='in')))}</p>`:'')+L.map(x=>{const h=x.date!==pd?`<p class="day"><span>${dname(x.date)}</span><span class="num mut">${som(by[x.date]||0)}</span></p>`:'';pd=x.date;return h+txRow(x)}).join('')||`<p class="empty">${q?'Hech narsa topilmadi.':'Bu oyda yozuv yo‘q.'}</p>`;
+ $('qa').hidden=tab!=='kun'&&tab!=='pul';document.querySelectorAll('#fl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===kf));
+ const q=$('q').value.trim().toLowerCase(),L=TX(mon).filter(x=>(!kf||(x.kind==='in')===(kf==='in'))&&(!q||(x.cat+' '+(x.note||'')).toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date)||byAt(b,a));
+ let pd='';$('mtx').innerHTML=(q&&L.length?`<p class="mut" style="margin-top:10px">${L.length} ta yozuv topildi, kirim ${som(sum(L.filter(x=>x.kind==='in')))}, chiqim ${som(sum(L.filter(x=>x.kind!=='in')))}</p>`:'')+L.map(x=>{const h=x.date!==pd?`<p class="day"><span>${dname(x.date)}</span></p>`:'';pd=x.date;return h+txRow(x)}).join('')||`<p class="empty">${q||kf?'Hech narsa topilmadi.':'Bu oyda yozuv yo‘q.'}</p>`;
  // rejalar
+ const lp=mon===T.slice(0,7)?latePlans():[];$('plate').innerHTML=lp.length?`<button class="g" data-a="carryp">O‘tgan oydan qolgan ${lp.length} ta rejani shu oyga o‘tkazish</button>`:'';
  const pl=get(P.task(mon)).filter(x=>!x.date).sort(byAt),pn=pl.filter(x=>x.done).length;
  $('plans').innerHTML=pl.length?`<p class="mut">${pl.length} tadan ${pn} tasi bajarildi</p>`+pl.map(x=>ck({...x,m:mon},'task',x.done)).join(''):`<p class="empty">${mname(mon)} uchun reja yo‘q.</p>`;
  const ra=get(P.l('routines')).filter(r=>!r.to||r.to>=T);
@@ -280,20 +298,20 @@ function render(){
  $('bneed').hidden=tab!=='kun'||!isFinite(first)||Date.now()-Math.max(z,first)<7*864e5;
  if(pend&&api&&C[P.tx(mon)]){const z=pend;pend=null;try{F[z.f](z.id,z.m);fill(z.v)}catch(e){}}
 }
-function yearView(AT,fl,bs,T){const y=mon.slice(0,4),first=[...fl.map(f=>f.date),bs.date].sort()[0].slice(0,7),lastM=mon>T.slice(0,7)?mon:T.slice(0,7),k=n=>grp(Math.round(n));
+function yearView(AT,fl,bs,T){const y=mon.slice(0,4),first=[...fl.map(f=>f.date),today()].sort()[0].slice(0,7),lastM=mon>T.slice(0,7)?mon:T.slice(0,7),k=n=>grp(Math.round(n));
  $('ytitle').textContent=y+'-yil balansi';
  $('yil').innerHTML='<tr><th>Oy</th><th>Kirim</th><th>Chiqim</th><th>Balans</th></tr>'+Array.from({length:12},(_,i)=>y+'-'+p2(i+1)).filter(m=>m===mon||m>=first&&m<=lastM).map(m=>{const t=AT.filter(x=>x.date.startsWith(m)),b=balAt(m,AT,fl,bs);return`<tr class="${m===mon?'on':''}"><td>${MN[+m.slice(5)-1]}</td><td class="num">${k(sum(t.filter(x=>x.kind==='in')))}</td><td class="num">${k(sum(t.filter(x=>x.kind!=='in')))}</td><td class="num ${b<0?'neg':''}">${k(b)}</td></tr>`}).join('')}
 function debtsView(AT,T){
  const L=get(P.l('debts')).slice().sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')),op=L.filter(d=>rest(d)>0),cl=L.filter(d=>rest(d)<=0),G=get(P.l('duties')).slice().sort((a,b)=>a.dom-b.dom);
  const tot=dir=>{const f=c=>op.filter(d=>d.dir===dir&&(d.cur==='usd')===c).reduce((s,d)=>s+rest(d),0),a=f(false),u=f(true);return[a||!u?som(a):'',u?cy(u,'usd'):''].filter(Boolean).join('<br>')};
  $('dsum').innerHTML=`<div><span class="mut">Men qaytaraman</span><b class="num">${tot('out')}</b></div><div><span class="mut">Menga qaytarishadi</span><b class="num">${tot('in')}</b></div>`;
- const card=d=>{const r=rest(d),q=pays(d),w=d.amt-r;return`<div class="goal"><div class="hd"><b>${esc(d.title)}</b><button class="g" style="margin-top:-10px" data-a="open" data-f="debt" data-id="${esc(d.id)}">Tahrirlash</button></div><p>${r>0?`<b class="num" style="font-size:20px">${cy(r,d.cur)}</b> qoldi`:'To‘liq yopildi'}</p><div class="bar"><i style="width:${pct(w,d.amt)}%"></i></div><p class="mut">Jami ${cy(d.amt,d.cur)}, ${w?`${cy(w,d.cur)} qaytarildi`:'hali qaytarilmagan'}</p>${d.note?`<p class="mut">${esc(d.note)}</p>`:''}${d.due&&r>0?`<p class="mut ${daysTo(d.due)<0?'bad':''}">Muddat: ${when(d.due)}</p>`:''}${r>0&&d.cur!=='usd'?`<label class="sw"><input type="checkbox" data-bal="${esc(d.id)}" ${d.bal?'checked':''}><span>Balansga qo‘shilsin</span></label>`:''}${r>0?`<button class="o" style="margin-top:10px" data-a="open" data-f="pay" data-id="${esc(d.id)}">${d.dir==='in'?'Qaytarishdi':'Qaytardim'}</button>`:''}${q.length?`<details data-d="${esc(d.id)}" ${opened.has(d.id)?'open':''}><summary>To‘lovlar tarixi (${q.length})</summary>${q.map(p=>`<div class="row"><button class="t" data-a="open" data-f="pay" data-id="${esc(d.id)}" data-m="${esc(p.id)}">${dname(p.date)}</button><span class="num">${cy(p.amt,d.cur)}</span></div>`).join('')}</details>`:''}</div>`};
+ const card=d=>{const r=rest(d),q=pays(d),w=d.amt-r;return`<div class="goal"><div class="hd"><b>${esc(d.title)}</b><button class="g" style="margin-top:-10px" data-a="open" data-f="debt" data-id="${esc(d.id)}">Tahrirlash</button></div><p>${r>0?`<b class="num" style="font-size:20px">${cy(r,d.cur)}</b> qoldi`:'To‘liq yopildi'}</p><div class="bar"><i style="width:${pct(w,d.amt)}%"></i></div><p class="mut">Jami ${cy(d.amt,d.cur)}, ${w?`${cy(w,d.cur)} qaytarildi`:'hali qaytarilmagan'}</p>${d.note?`<p class="mut">${esc(d.note)}</p>`:''}${d.due&&r>0?`<p class="mut ${daysTo(d.due)<0?'bad':''}">Muddat: ${when(d.due)}</p>`:''}${r>0&&d.cur!=='usd'?`<label class="sw"><input type="checkbox" data-bal="${esc(d.id)}" ${d.bal?'checked':''}><span>${d.dir==='in'?'Balansdan ayirilsin':'Balansga qo‘shilsin'}</span></label>`:''}${r>0?`<button class="o" style="margin-top:10px" data-a="open" data-f="pay" data-id="${esc(d.id)}">${d.dir==='in'?'Qaytarishdi':'Qaytardim'}</button>`:''}${q.length?`<details data-d="${esc(d.id)}" ${opened.has(d.id)?'open':''}><summary>To‘lovlar tarixi (${q.length})</summary>${q.map(p=>`<div class="row"><button class="t tx" data-a="open" data-f="pay" data-id="${esc(d.id)}" data-m="${esc(p.id)}"><span>${dname(p.date)}</span><span class="num">${cy(p.amt,d.cur)}</span></button>${del('pay',d.id,p.id,dname(p.date))}</div>`).join('')}</details>`:''}</div>`};
  const grpD=(t,a)=>a.length?`<p class="day">${t}</p>`+a.map(card).join(''):'';
  $('debts').innerHTML=(grpD('Men qarzman',op.filter(d=>d.dir==='out'))+grpD('Menga qarzdorlar',op.filter(d=>d.dir==='in'))||'<p class="empty">Ochiq qarz yo‘q.</p>')+(cl.length?`<details data-d="yopiq" ${opened.has('yopiq')?'open':''}><summary>Yopilgan qarzlar (${cl.length})</summary>${cl.map(card).join('')}</details>`:'');
- const on=G.filter(g=>dutyOn(g,mon)),need=on.reduce((s,g)=>s+Math.max(0,g.amt-paid(g,mon,AT)),0);
- $('duties').innerHTML=(on.length?`<p class="mut">${mname(mon)}: ${need?`yana ${som(need)} to‘lash kerak`:'hammasi to‘langan'}</p>`:'')+on.map(g=>{const w=paid(g,mon,AT),ok=w>=g.amt,dd=dueDay(g,mon);return`<div class="row"><button class="t" data-a="open" data-f="duty" data-id="${esc(g.id)}">${esc(g.title)}<small class="${!ok&&dd<T?'bad':''}">${som(g.amt)}, ${dname(dd)}${!ok&&w?`, ${som(w)} to‘landi`:!ok&&dd<T?', muddati o‘tgan':''}</small></button>${ok?'<span class="pd">✓ To‘landi</span>':`<button class="o" data-a="dpay" data-id="${esc(g.id)}" data-m="${mon}">To‘lash</button>`}</div>`}).join('')||'<p class="empty">Har oy takrorlanadigan to‘lovlar: kredit, ijara, internet, kurs puli.</p>';
+ const tmn=T.slice(0,7),okp=(g,m,w)=>w>=g.amt||m<tmn&&w>0,on=G.filter(g=>dutyOn(g,mon)),fut=G.filter(g=>g.from>mon&&(!g.to||g.to>=T)),need=on.reduce((s,g)=>{const w=paid(g,mon,AT);return s+(okp(g,mon,w)?0:g.amt-w)},0);
+ $('duties').innerHTML=(on.length?`<p class="mut">${mname(mon)}: ${need?`yana ${som(need)} to‘lash kerak`:'hammasi to‘langan'}</p>`:'')+on.map(g=>{const w=paid(g,mon,AT),ok=okp(g,mon,w),dd=dueDay(g,mon);return`<div class="row"><button class="t" data-a="open" data-f="duty" data-id="${esc(g.id)}">${esc(g.title)}<small class="${!ok&&dd<T?'bad':''}">${som(g.amt)}, ${dname(dd)}${!ok&&w?`, ${som(w)} to‘landi`:!ok&&dd<T?', muddati o‘tgan':''}</small></button>${ok?'<span class="pd">✓ To‘landi</span>':`<button class="o" data-a="dpay" data-id="${esc(g.id)}" data-m="${mon}">To‘lash</button>`}</div>`}).join('')+fut.map(g=>`<div class="row"><button class="t" data-a="open" data-f="duty" data-id="${esc(g.id)}">${esc(g.title)}<small>${som(g.amt)}, ${mname(g.from)}dan boshlanadi</small></button></div>`).join('')||'<p class="empty">Har oy takrorlanadigan to‘lovlar: kredit, ijara, internet, kurs puli.</p>';
  // Kun bo'limida yaqin to'lovlar
- const near=[];const tm=T.slice(0,7);for(const m of[shift(tm,-1),tm,shift(tm,1)])for(const g of G)if(dutyOn(g,m)){const w=paid(g,m,AT),dd=dueDay(g,m);if(w<g.amt&&daysTo(dd)<=3)near.push([dd,g.title,som(g.amt-w)])}
+ const near=[];const tm=T.slice(0,7);for(const m of[shift(tm,-1),tm,shift(tm,1)])for(const g of G)if(dutyOn(g,m)){const w=paid(g,m,AT),dd=dueDay(g,m);if(!okp(g,m,w)&&daysTo(dd)<=3)near.push([dd,g.title,som(g.amt-w)])}
  for(const d of op)if(d.due&&daysTo(d.due)<=3)near.push([d.due,d.title+(d.dir==='in'?' (menga qaytaradi)':' (qarz)'),cy(rest(d),d.cur)]);
  near.sort((a,b)=>a[0].localeCompare(b[0]));
  $('soon').innerHTML=day===T&&near.length?`<div class="soon">${near.map(n=>`<div class="row"><button class="t" data-a="tab" data-v="qarz">${esc(n[1])}<small class="${daysTo(n[0])<0?'bad':''}">${when(n[0])}</small></button><span class="num">${n[2]}</span></div>`).join('')}</div>`:'';
@@ -303,8 +321,8 @@ function report(O,so,si,T){
  const cur=mon===T.slice(0,7),n=mon>T.slice(0,7)?0:cur?+T.slice(8):dim(mon),pm=shift(mon,-1),prev=sum(out(pm).filter(x=>!cur||+x.date.slice(8)<=n));
  const dts=get(P.task(mon)).filter(x=>x.date),dd=dts.filter(x=>x.done).length;
  $('rtitle').textContent=mname(mon)+' hisoboti';
- const k=[['Kirim',som(si),''],['Kirim va chiqim farqi',som(si-so),''],['Kuniga o‘rtacha',som(n?so/n:0),cur&&n>2?`shu sur’atda oy oxirida ${som(so/n*dim(mon))}`:''],['Kunlik rejalar',dts.length?`${dd} / ${dts.length}`:'0','bajarildi']];
- if(prev)k[0][2]=`chiqim ${cur?'o‘tgan oyning shu kunidan':'o‘tgan oydan'} ${Math.abs(Math.round((so/prev-1)*100))}% ${so>=prev?'ko‘p':'kam'}`;
+ const k=[['Chiqim',som(so),''],['Kirim va chiqim farqi',som(si-so),''],['Kuniga o‘rtacha',som(n?so/n:0),cur&&n>2?`shu sur’atda oy oxirida ${som(so/n*dim(mon))}`:''],['Kunlik rejalar',dts.length?`${dd} / ${dts.length}`:'0','bajarildi']];
+ if(prev)k[0][2]=`${cur?'o‘tgan oyning shu kunidan':'o‘tgan oydan'} ${Math.abs(Math.round((so/prev-1)*100))}% ${so>=prev?'ko‘p':'kam'}`;
  $('kp').innerHTML=k.map(x=>`<div><span class="mut">${x[0]}</span><b class="num">${x[1]}</b><span class="mut">${x[2]}</span></div>`).join('');
  const lim=cfg().limits||{},cs={};O.forEach(x=>cs[x.cat]=(cs[x.cat]||0)+(+x.amt||0));for(const c in lim)if(+lim[c])cs[c]??=0;
  const E=Object.entries(cs).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...E.map(e=>e[1]));
@@ -313,7 +331,8 @@ function report(O,so,si,T){
  $('six').innerHTML=ms.map((m,i)=>`<button data-a="setm" data-v="${m}" class="${m===mon?'on':''}" aria-label="${mname(m)}, ${som(v[i])}"><span>${v[i]?sh(v[i]):''}</span><i style="height:${v[i]/vm*145}px"></i>${MN[+m.slice(5)-1].replace(/^(Iy..|...).*/,'$1')}</button>`).join('');
  $('top').innerHTML=O.slice().sort((a,b)=>b.amt-a.amt).slice(0,5).map(x=>txRow(x,1)).join('')||'<p class="empty">Hozircha yo‘q.</p>';
 }
-const lateList=()=>{const y=plus(today(),-1),m=y.slice(0,7);return get(P.task(m)).filter(x=>x.date===y&&!x.done)};
+const lateList=()=>{const t=today(),f=plus(t,-30);return Object.keys(S).filter(p=>p.endsWith('/tasks')&&p>=f.slice(0,7)&&p.slice(0,7)<=t.slice(0,7)).flatMap(live).filter(x=>x.date&&x.date<t&&x.date>=f&&!x.done)};
+const latePlans=()=>live(shift(today().slice(0,7),-1)+'/tasks').filter(x=>!x.date&&!x.done);
 
 // oynalar
 const fld=f=>{const id='f-'+f.k,v=esc(f.v??'');
@@ -321,17 +340,17 @@ const fld=f=>{const id='f-'+f.k,v=esc(f.v??'');
  if(f.t==='check')return`<label class="l sw" for="${id}"><input type="checkbox" id="${id}" name="${f.k}" ${f.v?'checked':''}><span>${f.l}<small class="mut">${f.h||''}</small></span></label>`;
  if(f.t==='money')return`<label class="l" for="${id}">${f.l}<span class="mny"><input class="f num" id="${id}" name="${f.k}" data-money inputmode="numeric" autocomplete="off" placeholder="0" value="${f.v?grp(f.v):''}"><button type="button" data-a="k000" data-v="${id}">000</button></span></label>`;
  return`<label class="l" for="${id}">${f.l}<input class="f" id="${id}" name="${f.k}" type="${f.t==='date'?'date':'text'}" ${f.t==='num'?'inputmode="decimal"':''} maxlength="200" autocomplete="off" placeholder="${esc(f.ph||'')}" value="${v}">${f.h?`<small class="mut">${f.h}</small>`:''}</label>`};
-const N=s=>{const n=parseFloat(String(s).replace(/[\s\u00a0]/g,'').replace(',','.'));return isFinite(n)?n:0};
+const N=s=>{let t=String(s??'').replace(/[\s\u00a0]/g,'').replace('−','-');t=/^-?\d{1,3}([.,]\d{3})+$/.test(t)?t.replace(/[.,]/g,''):t.replace(',','.');const n=parseFloat(t);return isFinite(n)?n:0};
 const vals=()=>Object.fromEntries(new FormData($('df')));
 function show(f,id,m,title,fs,save,del){dlg={f,id,m,save,del};$('dh').textContent=title;$('dfs').innerHTML=fs.map(fld).join('');$('derr').hidden=true;$('ddel').hidden=!del;$('dsave').disabled=false;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 function fill(v){for(const e of $('df').elements)if(e.name in(v||{}))e.type==='radio'?e.checked=e.value===v[e.name]:e.value=v[e.name];kindSync()}
-const cats=k=>(k==='in'?INC:OUT).map(c=>[c,c]);
-function kindSync(){if(dlg?.f!=='tx')return;const v=vals(),L=v.kind==='in'?INC:OUT,b=$('dfs').querySelector('[data-k=cat]');if(b&&!b.querySelector(`input[value="${CSS.escape(L[0])}"]`))b.outerHTML=fld({k:'cat',t:'chips',l:'Turkum',o:cats(v.kind),v:L.includes(v.cat)?v.cat:L[0]})}
+const cats=k=>[...new Set([...(k==='in'?INC:OUT),...allTx().filter(x=>(x.kind==='in')===(k==='in')).map(x=>x.cat)])].map(c=>[c,c]);
+function kindSync(){if(dlg?.f!=='tx')return;const v=vals(),L=cats(v.kind).map(c=>c[0]),b=$('dfs').querySelector('[data-k=cat]');if(b&&!b.querySelector(`input[value="${CSS.escape(L[0])}"]`))b.outerHTML=fld({k:'cat',t:'chips',l:'Turkum',o:cats(v.kind),v:L.includes(v.cat)?v.cat:L[0]})}
 async function move(oldP,newP,o){if(!await put(newP,o))return false;if(oldP&&oldP!==newP)try{await api.del(oldP,o.id)}catch(e){}return true}
 const F={
- tx(id,m,pre){const x=id&&TX(m).find(x=>x.id===id);if(id&&!x)return;const y=x||pre,k=y?.kind||'out',L=k==='in'?INC:OUT;
-  show('tx',id,m,x?'Yozuvni tahrirlash':'Yangi yozuv',[{k:'kind',t:'chips',l:'Turi',o:[['out','Chiqim'],['in','Kirim']],v:k},{k:'amt',t:'money',l:'Summa, so‘m',v:y?.amt},{k:'cat',t:'chips',l:'Turkum',o:[...cats(k),...(y&&!L.includes(y.cat)?[[y.cat,y.cat]]:[])],v:y?.cat||L[0]},{k:'note',l:'Izoh',ph:'ixtiyoriy',v:y?.note},{k:'date',t:'date',l:'Sana',v:x?.date||(tab==='kun'?day:today())}],
-  async v=>{const a=N(v.amt);if(a<=0)return'Summani kiriting';if(!v.date)return'Sanani tanlang';return move(x&&P.tx(m),P.tx(v.date.slice(0,7)),{id:id||api?.id(),kind:v.kind,amt:a,cat:v.cat,note:v.note.trim(),date:v.date,at:x?.at||Date.now(),...(y?.duty&&v.kind==='out'?{duty:y.duty,dm:y.dm}:{})})},x&&(()=>rm(P.tx(m),x)));if(!y)$('f-amt').focus()},
+ tx(id,m,pre){const x=id&&TX(m).find(x=>x.id===id);if(id&&!x)return;const y=x||pre,k=y?.kind||'out',L=cats(k).map(c=>c[0]);
+  show('tx',id,m,x?'Yozuvni tahrirlash':'Yangi yozuv',[{k:'kind',t:'chips',l:'Turi',o:[['out','Chiqim'],['in','Kirim']],v:k},{k:'amt',t:'money',l:'Summa, so‘m',v:y?.amt},{k:'cat',t:'chips',l:'Turkum',o:[...cats(k),...(y?.cat&&!L.includes(y.cat)?[[y.cat,y.cat]]:[])],v:y?.cat||L[0]},{k:'nc',l:'Yoki yangi turkum',ph:'ixtiyoriy, o‘zingiz nomlang'},{k:'note',l:'Izoh',ph:'ixtiyoriy',v:y?.note},{k:'date',t:'date',l:'Sana',v:x?.date||(pre?.duty||tab!=='kun'&&mon===today().slice(0,7)?today():day)}],
+  async v=>{const a=N(v.amt);if(a<=0)return'Summani kiriting';if(!v.date)return'Sanani tanlang';return move(x&&P.tx(m),P.tx(v.date.slice(0,7)),{id:id||api?.id(),kind:v.kind,amt:a,cat:v.nc.trim().slice(0,40)||v.cat,note:v.note.trim(),date:v.date,at:x?.at||Date.now(),...(y?.duty&&v.kind==='out'?{duty:y.duty,dm:y.dm}:{})})},x&&(()=>rm(P.tx(m),x)));if(!y?.amt)$('f-amt').focus()},
  task(id,m){const x=get(P.task(m)).find(x=>x.id===id);if(!x)return;
   show('task',id,m,x.date?'Kunlik reja':'Oylik reja',[{k:'title',l:'Reja',v:x.title},...(x.date?[{k:'date',t:'date',l:'Sana',v:x.date}]:[])],
   async v=>{if(!v.title.trim())return'Rejani yozing';if(x.date&&!v.date)return'Sanani tanlang';return move(P.task(m),P.task(x.date?v.date.slice(0,7):m),{...x,title:v.title.trim(),date:x.date?v.date:''})},()=>rm(P.task(m),x))},
@@ -343,11 +362,11 @@ const F={
   show('goal',id,'',x?'Maqsadni tahrirlash':'Yangi maqsad',[{k:'title',l:'Maqsad',ph:'Jamg‘arma',v:x?.title},{k:'target',t:'num',l:'Yetish kerak bo‘lgan son',ph:'10 000 000',v:x?grp(x.target):''},{k:'unit',l:'Birligi',ph:'so‘m, kitob, ball',v:x?x.unit:'so‘m'},{k:'cur',t:'num',l:'Hozirgi holat',ph:'0',v:x?grp(+x.cur||0):''},{k:'due',t:'date',l:'Muddat, ixtiyoriy',v:x?.due}],
   async v=>{if(!v.title.trim())return'Maqsad nomini yozing';if(N(v.target)<=0)return'Yetish kerak bo‘lgan sonni kiriting';return put(P.l('goals'),{at:Date.now(),...x,title:v.title.trim(),target:N(v.target),unit:v.unit.trim(),cur:N(v.cur),due:v.due})},x&&(()=>rm(P.l('goals'),x)))},
  prog(id){const x=get(P.l('goals')).find(x=>x.id===id);if(!x)return;
-  show('prog',id,'',x.title,[{k:'add',t:'num',l:`Qancha qo‘shildi${x.unit?', '+esc(x.unit):''} (kamaysa, minus bilan)`,ph:'0'}],async v=>{const a=N(v.add);if(!a)return'Sonni kiriting';const g=get(P.l('goals')).find(y=>y.id===id)||x;return put(P.l('goals'),{...g,cur:Math.round(((+g.cur||0)+a)*100)/100})});$('f-add').focus()},
- bal(){const c=balAt(today().slice(0,7),allTx());show('bal','','','Balansni tuzatish',[{k:'sg',t:'chips',l:'Holat',o:[['+','Pulim bor'],['-','Minusdaman']],v:c<0?'-':'+'},{k:'amt',t:'money',l:'Hozir jami qancha, so‘m',h:'Faqat boshida yoki haqiqiy pulingizga to‘g‘ri kelmay qolganda kiriting. Keyin o‘zi hisoblanadi.',v:Math.abs(c)}],async v=>put(P.l('settings'),{id:'balance',amt:N(v.amt)*(v.sg==='-'?-1:1),date:today(),at:Date.now()}));$('f-amt').focus()},
+  show('prog',id,'',x.title,[{k:'sg',t:'chips',l:'Natija',o:[['+','Qo‘shildi'],['-','Kamaydi']],v:'+'},{k:'add',t:'num',l:`Qancha${x.unit?', '+esc(x.unit):''}`,ph:'0'}],async v=>{const a=Math.abs(N(v.add))*(v.sg==='-'?-1:1);if(!a)return'Sonni kiriting';const g=get(P.l('goals')).find(y=>y.id===id)||x;return put(P.l('goals'),{...g,cur:Math.round(((+g.cur||0)+a)*100)/100})});$('f-add').focus()},
+ bal(){const c=balAt(today().slice(0,7),allTx());show('bal','','','Balansni tuzatish',[{k:'sg',t:'chips',l:'Holat',o:[['+','Pulim bor'],['-','Minusdaman']],v:c<0?'-':'+'},{k:'amt',t:'money',l:'Hozir jami qancha, so‘m',h:'Boshida bir marta yoki haqiqiy pulingizga to‘g‘ri kelmay qolganda kiriting. Farqi boshlang‘ich summaga qo‘shiladi.',v:Math.abs(c)}],async v=>put(P.l('settings'),{id:'start',amt:base()+N(v.amt)*(v.sg==='-'?-1:1)-balAt(today().slice(0,7),allTx())}));$('f-amt').focus()},
  debt(id){const x=get(P.l('debts')).find(x=>x.id===id);
-  show('debt',id,'',x?'Qarzni tahrirlash':'Yangi qarz',[{k:'dir',t:'chips',l:'Turi',o:[['out','Men qarz oldim'],['in','Men qarz berdim']],v:x?.dir||'out'},{k:'title',l:'Kim yoki qayer',ph:'Ism yoki tashkilot',v:x?.title},{k:'cur',t:'chips',l:'Valyuta',o:[['som','So‘m'],['usd','Dollar']],v:x?.cur||'som'},{k:'amt',t:'money',l:'Summa',v:x?.amt},{k:'date',t:'date',l:'Olingan yoki berilgan sana',v:x?.date||today()},{k:'bal',t:'check',l:'Balansga qo‘shilsin',h:'Belgilanmasa, faqat Qarz bo‘limida turadi. Dollar balansga kirmaydi.',v:x?.bal},{k:'due',t:'date',l:'Qaytarish muddati, ixtiyoriy',v:x?.due},{k:'note',l:'Izoh',ph:'ixtiyoriy',v:x?.note}],
-  async v=>{if(!v.title.trim())return'Kim yoki qayer ekanini yozing';if(N(v.amt)<=0)return'Summani kiriting';if(!v.date)return'Sanani tanlang';return put(P.l('debts'),{at:Date.now(),pays:{},...x,dir:v.dir,title:v.title.trim(),cur:v.cur,amt:N(v.amt),date:v.date,due:v.due,note:v.note.trim(),bal:v.bal&&v.cur!=='usd'?x?.bal||Date.now():0})},x&&(()=>rm(P.l('debts'),x)))},
+  show('debt',id,'',x?'Qarzni tahrirlash':'Yangi qarz',[{k:'dir',t:'chips',l:'Turi',o:[['out','Men qarz oldim'],['in','Men qarz berdim']],v:x?.dir||'out'},{k:'title',l:'Kim yoki qayer',ph:'Ism yoki tashkilot',v:x?.title},{k:'cur',t:'chips',l:'Valyuta',o:[['som','So‘m'],['usd','Dollar']],v:x?.cur||'som'},{k:'amt',t:'money',l:'Summa',v:x?.amt},{k:'date',t:'date',l:'Olingan yoki berilgan sana',v:x?.date||today()},{k:'bal',t:'check',l:'Balansga qo‘shilsin',h:'Belgilanmasa, faqat Qarz bo‘limida turadi. Bergan qarzingiz balansdan ayiriladi. Dollar balansga kirmaydi.',v:x?.bal},{k:'due',t:'date',l:'Qaytarish muddati, ixtiyoriy',v:x?.due},{k:'note',l:'Izoh',ph:'ixtiyoriy',v:x?.note}],
+  async v=>{if(!v.title.trim())return'Kim yoki qayer ekanini yozing';if(N(v.amt)<=0)return'Summani kiriting';if(x&&N(v.amt)<x.amt-rest(x))return`Summa qaytarilgan puldan kam: ${cy(x.amt-rest(x),x.cur)}`;if(!v.date)return'Sanani tanlang';if(v.due&&v.due<v.date)return'Qaytarish muddati qarz sanasidan oldin';return put(P.l('debts'),{at:Date.now(),pays:{},...x,dir:v.dir,title:v.title.trim(),cur:v.cur,amt:N(v.amt),date:v.date,due:v.due,note:v.note.trim(),bal:v.bal&&v.cur!=='usd'?x?.bal||Date.now():0})},x&&(()=>rm(P.l('debts'),x)))},
  pay(id,pid){const x=get(P.l('debts')).find(x=>x.id===id);if(!x)return;const p=pid&&pays(x).find(q=>q.id===pid);if(pid&&!p)return;const max=rest(x)+(p?.amt||0),now=()=>get(P.l('debts')).find(y=>y.id===id)||x;
   show('pay',id,pid,x.title,[{k:'amt',t:'money',l:`Qaytarilgan summa, ${x.cur==='usd'?'dollar':'so‘m'}`,v:p?p.amt:max},{k:'date',t:'date',l:'Sana',v:p?.date||today()},...(x.cur==='usd'?[]:[{k:'bal',t:'check',l:x.dir==='in'?'Balansga qo‘shilsin':'Balansdan ayirilsin',h:'Belgilanmasa, faqat qarz kamayadi, balans o‘zgarmaydi.',v:p?p.bal:x.bal}])],
   async v=>{const a=N(v.amt);if(a<=0)return'Summani kiriting';if(a>max)return`Qolgan qarzdan ko‘p: ${cy(max,x.cur)}`;if(!v.date)return'Sanani tanlang';const n=now();return put(P.l('debts'),{...n,pays:{...n.pays,[pid||api.id()]:{amt:a,date:v.date,at:p?.at||Date.now(),bal:v.bal?p?.bal||Date.now():0}}})},
@@ -355,23 +374,29 @@ const F={
  duty(id){const x=get(P.l('duties')).find(x=>x.id===id);
   show('duty',id,'',x?'Majburiyatni tahrirlash':'Yangi oylik majburiyat',[{k:'title',l:'Nomi',ph:'Kredit, ijara, internet',v:x?.title},{k:'amt',t:'money',l:'Oylik summa, so‘m',v:x?.amt},{k:'dom',t:'num',l:'Oyning qaysi kuni to‘lanadi',ph:'1 dan 31 gacha',v:x?.dom},{k:'cat',t:'chips',l:'Turkum',o:cats('out'),v:x?.cat||'Kredit to‘lovi'},{k:'to',t:'date',l:'Oxirgi to‘lov sanasi, ixtiyoriy',v:x?.to}],
   async v=>{const d=Math.round(N(v.dom));if(!v.title.trim())return'Nomini yozing';if(N(v.amt)<=0)return'Summani kiriting';if(d<1||d>31)return'Kunni 1 dan 31 gacha kiriting';return put(P.l('duties'),{at:Date.now(),from:d<+today().slice(8)?shift(today().slice(0,7),1):today().slice(0,7),...x,title:v.title.trim(),amt:N(v.amt),dom:d,cat:v.cat,to:v.to})},x&&(()=>rm(P.l('duties'),x)))},
- budget(){const c=cfg();show('budget','','','Oylik budjet va limitlar',[{k:'total',t:'money',l:'Oylik umumiy budjet, so‘m',v:c.total},...OUT.map((n,i)=>({k:'c'+i,t:'money',l:n,v:c.limits?.[n]}))],
-  async v=>put(P.l('settings'),{id:'budget',total:N(v.total),limits:Object.fromEntries(OUT.map((n,i)=>[n,N(v['c'+i])]).filter(e=>e[1]))}))}
+ budget(){const c=cfg(),OC=cats('out').map(c=>c[0]);show('budget','','','Oylik budjet va limitlar',[{k:'total',t:'money',l:'Oylik umumiy budjet, so‘m',v:c.total},...OC.map((n,i)=>({k:'c'+i,t:'money',l:n,v:c.limits?.[n]}))],
+  async v=>put(P.l('settings'),{id:'budget',total:N(v.total),limits:Object.fromEntries(OC.map((n,i)=>[n,N(v['c'+i])]).filter(e=>e[1]))}))}
 };
-$('df').addEventListener('submit',async e=>{e.preventDefault();if($('dsave').disabled)return;$('dsave').disabled=true;const r=await dlg.save(vals());$('dsave').disabled=false;if(r===true){$('dlg').close();toast('Saqlandi')}else{$('derr').hidden=false;$('derr').textContent=typeof r==='string'?r:'Saqlanmadi. Qayta urining.'}});
+$('df').addEventListener('submit',async e=>{e.preventDefault();if($('dsave').disabled)return;$('dsave').disabled=true;const v=vals();let r;try{r=await dlg.save(v)}catch(x){r=false}$('dsave').disabled=false;if(r===true){$('dlg').close();toast(v.date&&v.date.slice(0,7)!==mon?`Saqlandi: ${dname(v.date)}, ${v.date.slice(0,4)}`:'Saqlandi')}else{$('derr').hidden=false;$('derr').textContent=typeof r==='string'?r:'Saqlanmadi. Qayta urining.'}});
 $('dlg').addEventListener('close',()=>{dlg=null;snap()});
 $('df').addEventListener('change',e=>{if(e.target.name==='kind')kindSync()});
-document.addEventListener('input',e=>{const i=e.target;if(i.dataset.money!==undefined){const d=i.value.replace(/\D/g,'').slice(0,13);i.value=d?grp(+d):''}if(i.id==='q')later();snap()});
+document.addEventListener('input',e=>{const i=e.target;if(i.dataset.money!==undefined){const r=i.value.slice(i.selectionStart).replace(/\D/g,'').length,d=i.value.replace(/\D/g,'').slice(0,13),t=d?grp(+d):'';i.value=t;let p=t.length;for(let k=0;k<r&&p>0;)if(/\d/.test(t[--p]))k++;i.setSelectionRange(p,p)}if(i.id==='q')later();snap()});
 document.querySelectorAll('form[data-form]').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const i=f.querySelector('input'),t=i.value.trim();if(!t)return;const k=f.dataset.form==='task';i.value='';if(!await put(P.task(k?day.slice(0,7):mon),{title:t,date:k?day:'',done:false,at:Date.now()}))i.value=t;snap()}));
 
 const rtext=()=>{const O=out(mon),cs={};O.forEach(x=>cs[x.cat]=(cs[x.cat]||0)+x.amt);const so=sum(O),si=sum(inc(mon));return[mname(mon)+' hisoboti','Balans: '+som(balAt(mon,allTx())),'Kirim: '+som(si),'Chiqim: '+som(so),'Farq: '+som(si-so),'',...Object.entries(cs).sort((a,b)=>b[1]-a[1]).map(e=>e[0]+': '+som(e[1]))].join('\n').replace(/\u00a0/g,' ')};
 const busy=new Set;
 const A={
- tab(b){tab=b.dataset.v;scrollTo(0,0)},
+ tab(b){tab=b.dataset.v;$('q').value='';kf='';scrollTo(0,0)},
+ flt(b){kf=b.dataset.v;if(tab!=='pul'){tab='pul';$('q').value='';scrollTo(0,0)}},
+ new(b){F.tx(undefined,undefined,{kind:b.dataset.v})},
+ async rmv(b){const{k,id,m}=b.dataset;if(k==='pay'){const L=()=>get(P.l('debts')).find(x=>x.id===id),n=L(),p=n?.pays?.[m];if(p&&await put(P.l('debts'),{...n,pays:{...n.pays,[m]:{x:1}}}))toast('To‘lov o‘chirildi',()=>{const n=L();if(n)put(P.l('debts'),{...n,pays:{...n.pays,[m]:p}})});return}
+  const p=k==='tx'?P.tx(m):P.task(m),x=get(p).find(x=>x.id===id);if(x)await rm(p,x)},
+ async carryp(){const t=today().slice(0,7);for(const x of latePlans())await move(P.task(shift(t,-1)),P.task(t),x)},
+ async upd(){toast('Tekshirilmoqda…');try{const r=await fetch('./index.html',{cache:'reload'}),t=await r.clone().text();if(!r.ok||!t.includes('hisob-reja-v1'))throw 0;const v=+(t.match(/versiyasi: (\d+)/)||[])[1]||0;if(v<=5){toast('Sizda eng yangi versiya');return}const c=await caches.open('hisob-reja-v1');await c.put('./index.html',r.clone());await c.put('./',r);location.reload()}catch(e){toast('Tekshirib bo‘lmadi. Internetni tekshiring.')}},
  mon(b){mon=shift(mon,+b.dataset.v);day=mon===today().slice(0,7)?today():mon+'-01'},
  setm(b){mon=b.dataset.v;day=mon===today().slice(0,7)?today():mon+'-01'},
  day(b){day=b.dataset.v},today(){day=today();mon=day.slice(0,7)},
- cat(b){$('q').value=b.dataset.v;tab='pul';scrollTo(0,0)},
+ cat(b){$('q').value=b.dataset.v;kf='out';tab='pul';scrollTo(0,0)},
  open(b){F[b.dataset.f](b.dataset.id,b.dataset.m)},close(){$('dlg').close()},
  async del(){const d=dlg.del;$('dlg').close();await d()},
  undo(){const u=undo;$('toast').hidden=true;u?.()},
@@ -386,15 +411,15 @@ const A={
  pick(){$('imp').click()},
  gozax(){tab='hisob';render();$('zax').scrollIntoView()}
 };
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;A[a](b);if(['tab','mon','setm','day','today','cat'].includes(a))render();snap()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;A[a](b);if(['tab','mon','setm','day','today','cat','flt'].includes(a))render();snap()});
 document.addEventListener('change',e=>{const i=e.target.dataset?.bal,d=i&&get(P.l('debts')).find(x=>x.id===i);if(d)put(P.l('debts'),{...d,bal:e.target.checked?Date.now():0}).then(ok=>ok&&toast(e.target.checked?'Balansga qo‘shildi':'Balansdan olib tashlandi'))});
 $('imp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const n=merge(JSON.parse(await f.text()));toast(n?`${n} ta yozuv qo‘shildi yoki yangilandi`:'Yangi yozuv yo‘q, hammasi joyida')}catch(x){toast('Bu fayl ilovaning zaxira fayli emas yoki joy yetmadi')}});
 addEventListener('storage',e=>{if(e.key===KEY){load();refresh()}});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)later()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)later()});setInterval(()=>{if(today()!==last&&!dlg)later()},30000);
 
 function snap(){}
 uid='me';api=local;
-try{load();localStorage.setItem(KEY+'-t','1')}catch(e){api=null;note('Bu brauzer saqlashga ruxsat bermayapti. Maxfiy (private) oynadan chiqib, qayta oching.')}
+try{load();localStorage.setItem(KEY+'-t','1')}catch(e){api=null;note(e instanceof SyntaxError?'Saqlangan ma’lumot o‘qilmadi. Hech narsa yozmang, zaxira faylidan tiklash uchun yordam so‘rang.':'Bu brauzer saqlashga ruxsat bermayapti. Maxfiy (private) oynadan chiqib, qayta oching.')}
 render();
 navigator.storage?.persist?.().catch(()=>{});
 $('inst').hidden=!(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone);
